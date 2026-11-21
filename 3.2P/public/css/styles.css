@@ -1,0 +1,73 @@
+
+/* General page styling */
+body {
+  background-color: #f5f6fa;
+  color: #263238;
+  min-height: 100vh;
+}
+
+/* Navigation */
+nav .brand-logo {
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+}
+
+/* Welcome section */
+.page-hero {
+  background: white;
+  padding: 45px 25px;
+  margin-top: 35px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.page-hero h1 {
+  font-size: 2.6rem;
+  color: #283593;
+  font-weight: 600;
+}
+
+.page-hero p {
+  color: #546e7a;
+  margin-bottom: 25px;
+}
+
+/* Book collection */
+#book-section {
+  margin-top: 25px;
+}
+
+#book-section h4 {
+  color: #283593;
+  font-weight: 600;
+}
+
+/* Book cards (added dynamically in next step) */
+.book-card {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.book-card .card-image img {
+  height: 230px;
+  object-fit: cover;
+}
+
+.book-card .card-content {
+  min-height: 150px;
+}
+
+.book-card .card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.card-reveal {
+  color: #263238;
+}
+
+#status-message {
+  text-align: center;
+  color: #607d8b;
+}
