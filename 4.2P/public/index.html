@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BookShelf | SIT725 Task 3.2P</title>
+
+  <!-- Materialize CSS -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
+    rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="indigo darken-4">
+    <div class="nav-wrapper container">
+      <a href="/" class="brand-logo">
+        <i class="material-icons left">menu_book</i>
+        BookShelf
+      </a>
+
+      <ul class="right">
+        <li>
+          <a href="https://github.com/AlexOwji/SIT725_227066702"
+             target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <section class="page-hero center-align">
+      <h1>Welcome to BookShelf</h1>
+
+      <p class="flow-text">
+        Explore a collection of books about programming,
+        software engineering and technology.
+      </p>
+
+      <a href="#book-section"
+         class="waves-effect waves-light btn indigo">
+        <i class="material-icons left">auto_stories</i>
+        Explore Books
+      </a>
+    </section>
+
+    <!-- Book Cards -->
+    <section id="book-section" class="section">
+      <h4>Our Book Collection</h4>
+
+      <p>
+        Books are loaded dynamically from our Express REST API.
+      </p>
+
+      <div class="row" id="card-section">
+        <!-- JavaScript will generate Materialize cards here -->
+      </div>
+
+      <p id="status-message" role="status" aria-live="polite">
+        Loading books...
+      </p>
+    </section>
+
+  </main>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- Materialize JavaScript -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+  <!-- Custom JavaScript -->
+  <script src="js/scripts.js"></script>
+
+</body>
+</html>

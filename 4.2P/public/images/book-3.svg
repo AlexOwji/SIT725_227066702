@@ -1,0 +1,10 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#263238"></rect>
+  <rect x="105" y="35" width="190" height="230" rx="8" fill="#ad1457"></rect>
+  <rect x="122" y="55" width="8" height="190" fill="#f48fb1"></rect>
+  <text x="200" y="105" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="white">DESIGNING</text>
+  <text x="200" y="140" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="white">DATA-INTENSIVE</text>
+  <text x="200" y="175" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="white">APPLICATIONS</text>
+  <text x="200" y="220" text-anchor="middle" font-family="Arial" font-size="15" fill="#f8bbd0">DATA SYSTEMS</text>
+</svg>
