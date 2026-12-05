@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIT725 Task 5.1P - Books Catalog</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #263b73;
+        }
+
+        li {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <h1>Books Catalog</h1>
+    <p>Books loaded from the Express API using MVC architecture.</p>
+
+    <ul id="bookList"></ul>
+
+    <script>
+        async function loadBooks() {
+            try {
+                const response = await fetch('/api/books');
+                if (!response.ok) {
+                    throw new Error('Failed to load books');
+                }
+
+                const result = await response.json();
+                const list = document.getElementById('bookList');
+
+                result.data.forEach(book => {
+                    const item = document.createElement('li');
+                    item.textContent = `${book.title} - ${book.author}`;
+                    list.appendChild(item);
+                });
+            } catch (error) {
+                console.error(error);
+                document.getElementById('bookList').textContent =
+                    'Unable to load books.';
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', loadBooks);
+    </script>
+</body>
+</html>
