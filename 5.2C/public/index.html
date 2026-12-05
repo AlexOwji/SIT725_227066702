@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIT725 Task 5.2C - Books Catalogue</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 { color: #263b73; }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        li { margin: 10px 0; }
+
+        #details {
+            margin-top: 25px;
+            padding: 15px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <h1>Books Catalogue developed by s227066702</h1>
+
+    <p>Click the button below to get all books from the server:</p>
+    <button id="loadButton">Get all books</button>
+
+    <ul id="bookList"></ul>
+    <div id="details" hidden></div>
+
+    <script>
+        const bookList = document.getElementById('bookList');
+        const details = document.getElementById('details');
+
+        // Display all books when the button is clicked
+        document.getElementById('loadButton')
+            .addEventListener('click', async () => {
+                try {
+                    const response = await fetch('/api/books');
+
+                    if (!response.ok) {
+                        throw new Error('Failed to load books');
+                    }
+
+                    const result = await response.json();
+
+                    bookList.innerHTML = '';
+                    details.hidden = true;
+
+                    result.data.forEach(book => {
+                        const item = document.createElement('li');
+                        const button = document.createElement('button');
+
+                        button.textContent =
+                            `${book.title} - ${book.price} AUD`;
+
+                        button.addEventListener('click', () => {
+                            loadBookDetails(book.id);
+                        });
+
+                        item.appendChild(button);
+                        bookList.appendChild(item);
+                    });
+                } catch (error) {
+                    bookList.textContent = 'Unable to load books.';
+                }
+            });
+
+        // Retrieve and display one selected book
+        async function loadBookDetails(id) {
+            try {
+                const response = await fetch(
+                    `/api/books/${encodeURIComponent(id)}`
+                );
+
+                if (!response.ok) {
+                    throw new Error('Book not found');
+                }
+
+                const result = await response.json();
+                const book = result.data;
+
+                details.innerHTML = '';
+                details.hidden = false;
+
+                const fields = [
+                    ['Title', book.title],
+                    ['Author', book.author],
+                    ['Year', book.year],
+                    ['Genre', book.genre],
+                    ['Summary', book.summary],
+                    ['Price (AUD)', book.price]
+                ];
+
+                fields.forEach(([label, value]) => {
+                    const paragraph = document.createElement('p');
+                    paragraph.textContent = `${label}: ${value}`;
+                    details.appendChild(paragraph);
+                });
+            } catch (error) {
+                details.hidden = false;
+                details.textContent = 'Unable to load book details.';
+            }
+        }
+    </script>
+</body>
+</html>
